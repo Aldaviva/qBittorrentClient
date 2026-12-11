@@ -35,7 +35,7 @@ public sealed class qBittorrentHttpTransport: qBittorrentTransport {
     private static readonly JsonSerializerOptions JSON_OPTIONS = new(JsonSerializerDefaults.Web)
         { Converters = { new JsonStringEnumConverter(JsonNamingPolicy.SnakeCaseLower) }, PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower };
 
-    private readonly Lazy<HttpClient> defaultHttpClient = new(static () => new UnfuckedHttpClient { Timeout = TimeSpan.FromMinutes(3) });
+    private readonly Lazy<HttpClient> defaultHttpClient = new(static () => new UnfuckedHttpClient().Property(PropertyKey.Timeout, TimeSpan.FromMinutes(3)));
 
     /// <summary>
     /// <para>Underlying <see cref="HttpClient"/> used to send requests to the qBittorrent HTTP API. A default instance is provided unless one is set.</para>

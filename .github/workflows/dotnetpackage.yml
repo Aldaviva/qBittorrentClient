@@ -17,8 +17,11 @@ jobs:
     - name: Unfuck Git
       run: git config set --global core.autocrlf false
 
+    - name: Standardize editorconfig
+      run: curl https://raw.githubusercontent.com/Aldaviva/.github/refs/heads/master/.editorconfig -o ../.editorconfig
+
     - name: Clone
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7.0.1
 
     - name: Restore
       run: dotnet restore ${{ env.ProjectName }}
@@ -30,7 +33,7 @@ jobs:
       run: dotnet pack ${{ env.ProjectName }} --no-build --configuration Release
 
     - name: Upload package
-      uses: actions/upload-artifact@v7
+      uses: actions/upload-artifact@v7.0.2
       with:
         name: ${{ env.ProjectName }}.nupkg
         path: ${{ env.ProjectName }}/bin/Release/*.*nupkg
